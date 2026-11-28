@@ -9,20 +9,34 @@ a plain claude.ai chat. Custom agents and skills don't exist there.
 
 ## Setup
 
-1. Get Claude Code running on your own Anthropic account — claude.ai/code, or
-   `npm install -g @anthropic-ai/claude-code` and sign in.
-2. Clone this repo (or start a new Claude Code project from it directly):
-   ```
-   git clone https://github.com/nigelguy007/book-writing-agents
-   ```
-3. Open `book/book.config.md` and fill in every `[bracketed]` field — title, topic, reader,
-   tone, author, etc. The pipeline refuses to draft chapters while placeholders remain.
-4. If you have existing raw drafts/notes for the book, put them in `book/source/` and set
-   "Source material: Yes" in the config, so chapters get *consolidated* from that material
-   instead of written from nothing.
-5. In Claude Code, run `/write-book` and follow its prompts — it dispatches to the right
-   agent for each stage (strategy → outline → research → draft/consolidate → story pass →
-   developmental edit → copy edit → marketing → launch).
+You need a free GitHub account and a Claude plan that includes Claude Code (Pro or higher).
+
+**1. Make your own private copy.** On this page, click **Use this template** → **Create a new
+repository**. Name it (e.g. `my-book`), choose **Private**, click **Create repository**. Your book
+stays in your own private repo; nobody else can see it.
+
+**2. Give Claude access to that copy.** Go to claude.ai/code, connect GitHub (or visit
+claude.ai/connect-github), choose **Only select repositories**, and pick `my-book`. Then start a
+new session and choose `my-book` as the repository.
+
+**3. Describe your book in the chat** — no file editing needed:
+
+> Please fill in book/book.config.md. My book is called "…". It's about … It's for … I want it
+> to sound … My name is … About … chapters.
+
+**4. Already written something?** Save drafts as plain text (`.txt`) or PDF. On GitHub, open
+`book/source/` in your copy → **Add file** → **Upload files** → **Commit changes**. Then tell
+Claude:
+
+> My drafts are in book/source/. Please read all of them, set "Source material" to Yes in
+> book.config.md, and write book/source/README.md listing which file (and which part of it)
+> belongs to which chapter. Show me the map before you start writing.
+
+Chapters are then built from your drafts, not from scratch. Anything left out goes on a per-chapter
+cut list for your keep/cut decision; your original files are never changed.
+
+**5. Write.** `/write-book blueprint` first, then `/write-book chapter 01`, `02`, … Use
+`/write-book status` any time to see what's next.
 
 ## What's in here
 
