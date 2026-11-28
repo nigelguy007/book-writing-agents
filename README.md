@@ -1,29 +1,26 @@
-# Book-writing agents for Claude Code
+# book-writing-agents
+
+A portable set of Claude Code agents that take a non-fiction book from idea to a finished,
+copy-edited manuscript — plus the orchestrator skill that runs them in order. No book content
+included; this is the reusable machinery only.
 
 This only works inside **Claude Code** (the CLI, claude.ai/code, or an IDE extension) — not in
 a plain claude.ai chat. Custom agents and skills don't exist there.
 
-## Install (for the other person)
+## Setup
 
-1. Get Claude Code running on their own Anthropic account — claude.ai/code, or
+1. Get Claude Code running on your own Anthropic account — claude.ai/code, or
    `npm install -g @anthropic-ai/claude-code` and sign in.
-2. Open (or create) the git repo for their book project in Claude Code.
-3. Copy this whole package into the root of that repo, so it looks like:
+2. Clone this repo (or start a new Claude Code project from it directly):
    ```
-   their-repo/
-     .claude/
-       agents/        <- 8 agent files, copied as-is
-       skills/
-         write-book/   <- the orchestrator skill, copied as-is
-     book/
-       book.config.md <- fill this in before anything else
+   git clone https://github.com/nigelguy007/book-writing-agents
    ```
-4. Open `book/book.config.md` and fill in every `[bracketed]` field — title, topic, reader,
+3. Open `book/book.config.md` and fill in every `[bracketed]` field — title, topic, reader,
    tone, author, etc. The pipeline refuses to draft chapters while placeholders remain.
-5. If they have existing raw drafts/notes for the book, put them in `book/source/` and set
+4. If you have existing raw drafts/notes for the book, put them in `book/source/` and set
    "Source material: Yes" in the config, so chapters get *consolidated* from that material
    instead of written from nothing.
-6. In Claude Code, run `/write-book` and follow its prompts — it dispatches to the right
+5. In Claude Code, run `/write-book` and follow its prompts — it dispatches to the right
    agent for each stage (strategy → outline → research → draft/consolidate → story pass →
    developmental edit → copy edit → marketing → launch).
 
@@ -33,7 +30,12 @@ a plain claude.ai chat. Custom agents and skills don't exist there.
   book-strategist, book-researcher, chapter-writer, story-injector, developmental-editor,
   copy-editor, book-marketer, launch-strategist.
 - `.claude/skills/write-book/` — the skill that orchestrates them.
-- `book/book.config.md` — blank template; this is the only file that needs editing before
-  first use.
+- `scripts/` — status, build, memory-log, and to-do helper scripts; `agent_runner.py` to run
+  any agent outside Claude Code via the Anthropic SDK.
+- `book/book.config.md` — blank template; the only file that needs editing before first use.
+- `book/book-bible.md`, `book/memory/` — blank running-memory scaffolding the agents read
+  before writing and append to after.
 
-Nothing here is tied to any specific book's content — it's the reusable machinery only.
+## License
+
+MIT — see [LICENSE](LICENSE). Copyright © 2026 Nigel Guy, [The Disruptive AI Enabler™](https://thedisruptiveaienabler.com).
